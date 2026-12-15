@@ -1,0 +1,54 @@
+package com.dashboarddocker.infrastructure.input.rest;
+
+import com.dashboarddocker.application.dto.response.ContainersResponseDto;
+import com.dashboarddocker.application.dto.response.ContainerResponseDto;
+import com.dashboarddocker.application.dto.response.LogEntriesResponseDto;
+import com.dashboarddocker.application.handler.IContainerHandler;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/v1/containers")
+public class ContainerController {
+
+    private final IContainerHandler containerHandler;
+
+    public ContainerController(IContainerHandler containerHandler) {
+        this.containerHandler = containerHandler;
+    }
+
+    @GetMapping
+    @Operation(summary = "List containers", description = "Returns a list of all containers")
+    @ApiResponses({
+        @ApiResponse(responseCode = "200", description = "List of containers")
+    })
+    public ContainersResponseDto listContainers() {
+        return containerHandler.listContainers();
+    }
+
+    @GetMapping("/{id}")
+    @Operation(summary = "Inspect container", description = "Returns detailed information about a container")
+    @ApiResponses({
+        @ApiResponse(responseCode = "200", description = "Container details"),
+        @ApiResponse(responseCode = "404", description = "Container not found")
+    })
+    public ContainerResponseDto getContainer(
+            @Parameter(description = "Container ID") @PathVariable String id) {
+        return containerHandler.getContainer(id);
+    }
+
+    @GetMapping("/{id}/logs")
+    @Operation(summary = "Get container logs", description = "Returns logs for a container with optional tail limit")
+    @ApiResponses({
+        @ApiResponse(responseCode = "200", description = "Log entries"),
+        @ApiResponse(responseCode = "404", description = "Container not found")
+    })
+    public LogEntriesResponseDto getContainerLogs(
+            @Parameter(description = "Container ID") @PathVariable String id,
+            @Parameter(description = "Number of lines to tail") @RequestParam(defaultValue = "200") int tail) {
+        return containerHandler.getContainerLogs(id, tail);
+    }
+}
