@@ -8,8 +8,8 @@ public record Container(
     String name,
     String image,
     String status,
-    List<String> ports,
-    List<String> networks,
+    String ports,  // Changed from List<String> to String
+    String networks,  // Changed from List<String> to String
     Instant createdAt
 ) {
 }

@@ -8,7 +8,7 @@
 - Lombok 1.18.36+
 - MapStruct 1.6.3
 - springdoc-openapi 2.3.0 (OpenAPI 3, Swagger UI)
-- Docker Engine API (socket /var/run/docker.sock)
+- Docker Engine API via Spring `RestClient` and the JDK transport: Windows named pipe or Unix socket
 
 ## Package tree
 
@@ -60,7 +60,7 @@ JPA, Jackson or Lombok annotation; it is plain Java.
 | ID | Decision | Rationale |
 |----|----------|-----------|
 | D1 | Fase 1 sin base de datos | No hay múltiples usuarios, roles o auditoría consultable. Se mantiene simple. |
-| D2 | Docker Engine API vía socket /var/run/docker.sock (equivalente a root) | Es el estándar para acceso local al daemon. Se mitiga escuchando solo en localhost y validando estrictamente las operaciones. |
+| D2 | Docker Engine API por transporte local (socket Unix o named pipe de Windows; equivalente a root) | Se usa `DOCKER_HOST` cuando está definido; de forma predeterminada se detecta el transporte local del sistema. TCP se acepta únicamente en loopback y no debe exponerse sin protección. |
 | D3 | Log acotado con tail (nada de streaming infinito en fase 1) | Evita bloqueos por logs muy largos. Se puede extender en fases posteriores. |
 | D4 | Sin tabla de usuarios en fase 2 (único administrador) | Simplifica la autenticación. Se justifica una base de datos si hay múltiples usuarios o roles persistentes. |
 | D5 | Auditoría en memoria (hasta fase 3) | Se registra la operación, usuario y timestamp. Se persiste si se justifica una consulta posterior. |
@@ -75,5 +75,6 @@ HealthController → IHealthServicePort (HealthUseCase) → IHealthPersistencePo
 
 - `server.address=127.0.0.1` (localhost only)
 - `server.port=8080`
+- `docker.host=${DOCKER_HOST:}` (socket/named pipe local por defecto; no habilitar el daemon TCP sin protección)
 - `springdoc.api-docs.path=/v3/api-docs`
 - `springdoc.swagger-ui.path=/swagger-ui/index.html`

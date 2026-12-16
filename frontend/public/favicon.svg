@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Docker Deck">
+  <defs>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C267D4" />
+      <stop offset="1" stop-color="#986FA1" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#brand)" />
+  <g fill="none" stroke="#ffffff" stroke-width="30" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M256 91 421 204.4 421 307.6 256 421 91 307.6 91 204.4Z" />
+    <path d="M91 204.4 256 317.9 421 204.4" opacity="0.85" />
+    <path d="M256 317.9 256 421" opacity="0.85" />
+  </g>
+</svg>

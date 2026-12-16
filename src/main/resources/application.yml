@@ -1,18 +1,34 @@
 server:
-  port: 8080
   address: 127.0.0.1
+  port: 8080
+  compression:
+    enabled: true
+    min-response-size: 2048
+    mime-types: application/json,application/xml,text/xml,text/plain
 
 spring:
   application:
     name: dashboard-docker
-  jpa:
-    open-in-view: false
-    hibernate:
-      ddl-auto: validate
-  data:
-    redis:
-      host: localhost
-      port: 6379
+
+docker:
+  host: ${DOCKER_HOST:}
+
+management:
+  info:
+    env:
+      enabled: true
+  endpoint:
+    health:
+      show-details: always
+  endpoints:
+    web:
+      base-path: /actuator
+      discovery:
+        enabled: false
+      exposure:
+        include: health,info
+      cors:
+        allowed-methods: "GET,OPTIONS"
 
 springdoc:
   api-docs:
@@ -20,4 +36,11 @@ springdoc:
     path: /v3/api-docs
   swagger-ui:
     enabled: true
-    path: /swagger-ui/index.html
+    path: /swagger-ui.html
+
+
+info:
+  application:
+    groupId: "@project.groupId@"
+    artifactId: "@project.artifactId@"
+    version: "@project.version@"

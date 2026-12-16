@@ -4,6 +4,7 @@ import com.dashboarddocker.application.dto.response.ContainersResponseDto;
 import com.dashboarddocker.application.dto.response.ContainerResponseDto;
 import com.dashboarddocker.application.dto.response.LogEntriesResponseDto;
 import com.dashboarddocker.application.handler.IContainerHandler;
+import com.dashboarddocker.infrastructure.exceptionhandler.InvalidRequestException;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -49,6 +50,21 @@ public class ContainerController {
     public LogEntriesResponseDto getContainerLogs(
             @Parameter(description = "Container ID") @PathVariable String id,
             @Parameter(description = "Number of lines to tail") @RequestParam(defaultValue = "200") int tail) {
+        if (tail <= 0) {
+            throw new InvalidRequestException("Parameter 'tail' must be a positive integer, got: " + tail);
+        }
         return containerHandler.getContainerLogs(id, tail);
+    }
+
+    @PostMapping("/{id}/start")
+    @Operation(summary = "Start container", description = "Starts a stopped container")
+    @ApiResponses({
+        @ApiResponse(responseCode = "200", description = "Container started successfully"),
+        @ApiResponse(responseCode = "404", description = "Container not found"),
+        @ApiResponse(responseCode = "422", description = "Container cannot be started")
+    })
+    public ContainerResponseDto startContainer(
+            @Parameter(description = "Container ID") @PathVariable String id) {
+        return containerHandler.startContainer(id);
     }
 }

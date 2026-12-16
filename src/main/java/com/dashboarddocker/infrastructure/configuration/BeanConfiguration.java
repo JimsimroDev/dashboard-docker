@@ -1,68 +1,73 @@
 package com.dashboarddocker.infrastructure.configuration;
 
-import com.dashboarddocker.domain.spi.*;
-import com.dashboarddocker.domain.usecase.*;
-import com.dashboarddocker.infrastructure.out.docker.*;
-
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.web.client.RestClient;
 
+import com.dashboarddocker.application.mapper.IContainerResponseMapper;
+import com.dashboarddocker.domain.api.IHealthServicePort;
+import com.dashboarddocker.domain.api.IImageServicePort;
+import com.dashboarddocker.domain.api.INetworkServicePort;
+import com.dashboarddocker.domain.api.IVolumeServicePort;
+import com.dashboarddocker.domain.spi.IContainerPersistencePort;
+import com.dashboarddocker.domain.spi.IImagePersistencePort;
+import com.dashboarddocker.infrastructure.out.docker.ContainerServicePort;
+import com.dashboarddocker.infrastructure.out.docker.DockerRestClient;
+import com.dashboarddocker.infrastructure.out.docker.HealthServicePort;
+import com.dashboarddocker.infrastructure.out.docker.ImagePersistencePort;
+import com.dashboarddocker.infrastructure.out.docker.ImageServicePort;
+import com.dashboarddocker.infrastructure.out.docker.NetworkServicePort;
+import com.dashboarddocker.infrastructure.out.docker.VolumeServicePort;
+import com.dashboarddocker.infrastructure.out.mapper.ContainerResponseMapper;
+
+/**
+ * Configuración Spring beans explícitos.
+ *
+ * Los beans de implementación se definen aquí usando las interfaces correctas
+ * de sus respectivos paquetes (domain.api o domain.spi).
+ */
 @Configuration
 public class BeanConfiguration {
 
     @Bean
-    public DockerClientFactory dockerClientFactory() {
-        return new DockerClientFactory();
+    public DockerRestClient dockerRestClient(RestClient.Builder restClientBuilder,
+                                             @Value("${docker.host:}") String dockerHost) {
+        return new DockerRestClient(restClientBuilder, dockerHost);
     }
 
     @Bean
-    public DockerHealthAdapter dockerHealthAdapter() {
-        return new DockerHealthAdapter();
+    public IContainerPersistencePort containerPersistencePort(DockerRestClient dockerRestClient) {
+        return new ContainerServicePort(dockerRestClient);
     }
 
     @Bean
-    public DockerContainerAdapter dockerContainerAdapter(com.github.dockerjava.api.DockerClient dockerClient) {
-        return new DockerContainerAdapter(dockerClient);
+    public IHealthServicePort healthServicePort(DockerRestClient dockerRestClient) {
+        return new HealthServicePort(dockerRestClient);
     }
 
     @Bean
-    public DockerImageAdapter dockerImageAdapter(com.github.dockerjava.api.DockerClient dockerClient) {
-        return new DockerImageAdapter(dockerClient);
+    public IImagePersistencePort imagePersistencePort(DockerRestClient dockerRestClient) {
+        return new ImagePersistencePort(dockerRestClient);
     }
 
     @Bean
-    public DockerVolumeAdapter dockerVolumeAdapter(com.github.dockerjava.api.DockerClient dockerClient) {
-        return new DockerVolumeAdapter(dockerClient);
+    public IImageServicePort imageServicePort(DockerRestClient dockerRestClient) {
+        return new ImageServicePort(dockerRestClient);
     }
 
     @Bean
-    public DockerNetworkAdapter dockerNetworkAdapter(com.github.dockerjava.api.DockerClient dockerClient) {
-        return new DockerNetworkAdapter(dockerClient);
+    public INetworkServicePort networkServicePort(DockerRestClient dockerRestClient) {
+        return new NetworkServicePort(dockerRestClient);
     }
 
     @Bean
-    public HealthUseCase healthUseCase(IHealthPersistencePort healthPersistencePort) {
-        return new HealthUseCase();
+    public IVolumeServicePort volumeServicePort(DockerRestClient dockerRestClient) {
+        return new VolumeServicePort(dockerRestClient);
     }
 
     @Bean
-    public ContainerUseCase containerUseCase(IContainerPersistencePort containerPersistencePort,
-                                              IImagePersistencePort imagePersistencePort) {
-        return new ContainerUseCase(containerPersistencePort, imagePersistencePort);
-    }
-
-    @Bean
-    public ImageUseCase imageUseCase(IImagePersistencePort imagePersistencePort) {
-        return new ImageUseCase(imagePersistencePort);
-    }
-
-    @Bean
-    public VolumeUseCase volumeUseCase(IVolumePersistencePort volumePersistencePort) {
-        return new VolumeUseCase(volumePersistencePort);
-    }
-
-    @Bean
-    public NetworkUseCase networkUseCase(INetworkPersistencePort networkPersistencePort) {
-        return new NetworkUseCase(networkPersistencePort);
+    public IContainerResponseMapper containerResponseMapper() {
+        return new ContainerResponseMapper();
     }
 }

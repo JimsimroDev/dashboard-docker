@@ -28,6 +28,9 @@ public class ImageHandler implements IImageHandler {
     @Override
     public ImageResponseDto getImage(String id) {
         var image = imageServicePort.getImage(id);
+        if (image == null) {
+            throw new com.dashboarddocker.infrastructure.exceptionhandler.NoDataFoundException("Image not found: " + id);
+        }
         return imageResponseMapper.toDto(image);
     }
 }

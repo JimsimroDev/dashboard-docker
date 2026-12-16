@@ -1,0 +1,12 @@
+spring:
+  main:
+    bean-override-enabled: true
+
+docker:
+  host: npipe://./pipe/docker_engine
+
+management:
+  endpoints:
+    web:
+      discovery:
+        enabled: false

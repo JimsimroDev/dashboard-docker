@@ -34,5 +34,20 @@ logs/
 .env.*.local
 
 # Build
-out/
-bin/
+/out/
+/bin/
+
+# Frontend (Angular)
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/.vscode/
+
+# AI / agent / editor artifacts
+.kiro/
+odd/
+.atl/
+.codegraph/
+COMPLETION_SUMMARY.md
+
+.gitkeep

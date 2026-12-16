@@ -11,8 +11,8 @@ public record ContainerResponseDto(
     @Schema(description = "Container name") String name,
     @Schema(description = "Image name") String image,
     @Schema(description = "Container status") String status,
-    @Schema(description = "Port mappings") List<String> ports,
-    @Schema(description = "Connected networks") List<String> networks,
+    @Schema(description = "Port mappings") String ports,  // Changed from List<String> to String
+    @Schema(description = "Connected networks") String networks,  // Changed from List<String> to String
     @Schema(description = "Creation timestamp") Instant createdAt
 ) {
 }
