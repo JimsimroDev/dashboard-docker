@@ -33,4 +33,19 @@ public class ContainerUseCase implements IContainerServicePort {
     public List<LogEntry> getContainerLogs(String id, int tail) {
         return containerPersistencePort.getContainerLogs(id, tail);
     }
+
+    @Override
+    public void startContainer(String id) {
+        containerPersistencePort.startContainer(id);
+    }
+
+    @Override
+    public void stopContainer(String id) {
+        containerPersistencePort.stopContainer(id);
+    }
+
+    @Override
+    public void unpauseContainer(String id) {
+        containerPersistencePort.unpauseContainer(id);
+    }
 }

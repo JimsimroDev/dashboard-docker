@@ -79,4 +79,16 @@ public class ContainerController {
             @Parameter(description = "Container ID") @PathVariable String id) {
         return containerHandler.stopContainer(id);
     }
+
+    @PostMapping("/{id}/unpause")
+    @Operation(summary = "Unpause container", description = "Resumes a paused container")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Container resumed successfully"),
+            @ApiResponse(responseCode = "404", description = "Container not found"),
+            @ApiResponse(responseCode = "422", description = "Container is not paused")
+    })
+    public ContainerResponseDto unpauseContainer(
+            @Parameter(description = "Container ID") @PathVariable String id) {
+        return containerHandler.unpauseContainer(id);
+    }
 }

@@ -103,4 +103,26 @@ class ContainerApiTest {
                 .andExpect(jsonPath("$.image").value("nginx:latest"))
                 .andExpect(jsonPath("$.status").value("running"));
     }
+
+    @Test
+    void test_stopContainer_returns200_withUpdatedContainer() throws Exception {
+        ContainerResponseDto stoppedContainer = container("c1");
+        when(containerHandler.stopContainer("c1")).thenReturn(stoppedContainer);
+
+        mockMvc.perform(post("/api/v1/containers/c1/stop"))
+                .andExpect(status().isOk())
+                .andExpect(content().contentType(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.id").value("c1"));
+    }
+
+    @Test
+    void test_unpauseContainer_returns200_withUpdatedContainer() throws Exception {
+        ContainerResponseDto unpauseContainer = container("c1");
+        when(containerHandler.unpauseContainer("c1")).thenReturn(unpauseContainer);
+
+        mockMvc.perform(post("/api/v1/containers/c1/unpause"))
+                .andExpect(status().isOk())
+                .andExpect(content().contentType(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.id").value("c1"));
+    }
 }

@@ -31,4 +31,19 @@ public class ContainerServicePort implements IContainerPersistencePort {
     public List<LogEntry> getContainerLogs(String id, int tail) {
         return dockerRestClient.getContainerLogs(id, tail);
     }
+
+    @Override
+    public void startContainer(String id) {
+        dockerRestClient.startContainer(id);
+    }
+
+    @Override
+    public void stopContainer(String id) {
+        dockerRestClient.stopContainer(id);
+    }
+
+    @Override
+    public void unpauseContainer(String id) {
+        dockerRestClient.unpauseContainer(id);
+    }
 }
