@@ -22,8 +22,8 @@ public class ContainerHandler implements IContainerHandler {
     private final DockerRestClient dockerRestClient;
 
     public ContainerHandler(IContainerResponseMapper containerResponseMapper,
-                            ILogEntryResponseMapper logEntryResponseMapper,
-                            DockerRestClient dockerRestClient) {
+            ILogEntryResponseMapper logEntryResponseMapper,
+            DockerRestClient dockerRestClient) {
         this.containerResponseMapper = containerResponseMapper;
         this.logEntryResponseMapper = logEntryResponseMapper;
         this.dockerRestClient = dockerRestClient;
@@ -36,17 +36,17 @@ public class ContainerHandler implements IContainerHandler {
             return new ContainersResponseDto(
                     containers.stream()
                             .map(container -> new ContainerResponseDto(
-                                            container.id(),
-                                            container.name(),
-                                            container.image(),
-                                            container.status(),
-                                            container.ports(),  // String now
-                                            container.networks(),  // String now
-                                            container.createdAt()))
-                            .collect(Collectors.toList())
-            );
+                                    container.id(),
+                                    container.name(),
+                                    container.image(),
+                                    container.status(),
+                                    container.ports(), // String now
+                                    container.networks(), // String now
+                                    container.createdAt()))
+                            .collect(Collectors.toList()));
         } catch (Exception e) {
-            throw new RuntimeException("No se pudo obtener la lista de contenedores desde Docker: " + e.getMessage(), e);
+            throw new RuntimeException("No se pudo obtener la lista de contenedores desde Docker: " + e.getMessage(),
+                    e);
         }
     }
 
@@ -66,6 +66,13 @@ public class ContainerHandler implements IContainerHandler {
     public ContainerResponseDto startContainer(String id) {
         dockerRestClient.startContainer(id);
         // Después de iniciar, obtenemos el container actualizado
+        return getContainer(id);
+    }
+
+    @Override
+    public ContainerResponseDto stopContainer(String id) {
+        dockerRestClient.stopContainer(id);
+        // Después de detenido, obtenemos el container actualizado
         return getContainer(id);
     }
 }

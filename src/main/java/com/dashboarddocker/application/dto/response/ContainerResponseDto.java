@@ -1,9 +1,8 @@
 package com.dashboarddocker.application.dto.response;
 
-import io.swagger.v3.oas.annotations.media.Schema;
-
 import java.time.Instant;
-import java.util.List;
+
+import io.swagger.v3.oas.annotations.media.Schema;
 
 @Schema(description = "Container response DTO")
 public record ContainerResponseDto(

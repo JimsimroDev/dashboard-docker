@@ -1,11 +1,11 @@
 package com.dashboarddocker.application.mapper;
 
+import java.util.List;
+
+import org.mapstruct.Mapper;
+
 import com.dashboarddocker.application.dto.response.VolumeResponseDto;
 import com.dashboarddocker.domain.model.Volume;
-import org.mapstruct.Mapper;
-import org.mapstruct.factory.Mappers;
-
-import java.util.List;
 
 @Mapper(componentModel = "spring")
 public interface IVolumeResponseMapper {

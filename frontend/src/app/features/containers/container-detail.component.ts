@@ -82,7 +82,14 @@ import { formatDate, statusKind } from '../../shared/format';
           }
         </section>
         @if (container(); as c) {
-          @if (c.status !== 'running') {
+          @if (kind(c.status) === 'ok') {
+            <div class="action-bar">
+              <button class="btn btn-primary" (click)="stopContainer()">
+                <span class="icon">⏹</span>
+                <span>Detener contenedor</span>
+              </button>
+            </div>
+          } @else {
             <div class="action-bar">
               <button class="btn btn-primary" (click)="startContainer()">
                 <span class="icon">▶</span>
@@ -277,6 +284,18 @@ export class ContainerDetailComponent implements OnInit {
       },
       error: (e: unknown) => {
         this.error.set(e instanceof ApiFailure ? e.message : 'No se pudo iniciar el contenedor.');
+      },
+    });
+  }
+
+  stopContainer(): void {
+    this.api.containerStop(this.id).subscribe({
+      next: () => {
+        this.load();
+        this.loadLogs();
+      },
+      error: (e: unknown) => {
+        this.error.set(e instanceof ApiFailure ? e.message : 'No se pudo detener el contenedor.');
       },
     });
   }
