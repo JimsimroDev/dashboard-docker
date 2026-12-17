@@ -103,6 +103,18 @@ public class DockerRestClient {
         }
     }
 
+    /** Stop a container. */
+    public void stopContainer(String id) {
+        try {
+            restClient.method(HttpMethod.POST)
+                    .uri(API_VERSION + "/containers/{id}/stop", id)
+                    .retrieve()
+                    .body(String.class);
+        } catch (Exception exception) {
+            throw dockerFailure("stop container " + id, exception);
+        }
+    }
+
     /** Get recent container logs from Docker's multiplexed or TTY output. */
     public List<LogEntry> getContainerLogs(String id, int tail) {
         try {

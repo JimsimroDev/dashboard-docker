@@ -1,11 +1,11 @@
 package com.dashboarddocker.application.mapper;
 
+import java.util.List;
+
+import org.mapstruct.Mapper;
+
 import com.dashboarddocker.application.dto.response.NetworkResponseDto;
 import com.dashboarddocker.domain.model.Network;
-import org.mapstruct.Mapper;
-import org.mapstruct.factory.Mappers;
-
-import java.util.List;
 
 @Mapper(componentModel = "spring")
 public interface INetworkResponseMapper {

@@ -1,0 +1,15 @@
+@startuml C4Context_DashboardDocker_Phase1
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUml/master/c4-plantuml.puml
+
+C4Context
+Title Dashboard Docker - Contexto Fase 1 (Read-Only)
+
+Person(Administrator, "Administrador del sistema", "Gestiona el ciclo de vida de containers Docker")
+
+SoftwareSystemBoundary(System_Dashboard, "Dashboard Docker API v1") {
+    Container(Container_REST_API, "API REST Docker", "Java 21 + Spring Boot 3.5", "API read-only: listados, inspección y logs acotados")
+}
+
+Rel(Administrator, Container_REST_API, "Consume endpoints /api/v1/*", "HTTPS (localhost only)")
+
+@enduml

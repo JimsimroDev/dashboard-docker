@@ -1,0 +1,26 @@
+@startuml C4Components_DashboardDocker_Phase1
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUml/master/c4-plantuml.puml
+
+C4Components
+Title Dashboard Docker - Componentes Fase 1 (Read-Only)
+
+Component(Container_REST_API, "API REST Docker", "Java 21 + Spring Boot 3.5", "Read-only: listados, inspección y logs acotados. Endpoints: /containers, /images, /networks, /volumes, /health")
+Component(ContainerHandler, "Handler de Contenedores", "Java", "Implementa IContainerHandler: listar, inspeccionar, logs, start, stop")
+Component(DockerRestClient, "Docker REST Client", "Java", "Comunicación HTTP sobre Named Pipe (Windows) / Unix Socket (Linux) - DockerClientHttpRequestFactory")
+Component(ContainerServicePort, "Service Port Contenedor", "Java", "Implementa IContainerPersistencePort, delega a DockerRestClient")
+Component(ImageServicePort, "Service Port Imágenes", "Java", "Implementa IImagePersistencePort - read-only")
+Component(NetworkServicePort, "Service Port Redes", "Java", "Implementa INetworkServicePort - read-only")
+Component(VolumeServicePort, "Service Port Volúmenes", "Java", "Implementa IVolumeServicePort - read-only")
+Component(HealthServicePort, "Service Port Health", "Java", "Implementa IHealthServicePort - health checks")
+Component(Actuator, "Spring Actuator", "Java", "Endpoints /actuator/health, /actuator/info - monitorización")
+
+Rel(Administrator, Container_REST_API, "Consume endpoints", "GET /api/v1/containers, GET /api/v1/containers/{id}, POST /api/v1/containers/{id}/start, POST /api/v1/containers/{id}/stop")
+Rel(Container_REST_API, Actuator, "Expone monitoreo", "HTTP /actuator/*")
+Rel(ContainerHandler, DockerRestClient, "Comunicación Docker", "Constructor injection - Named Pipe Windows / Unix Socket")
+Rel(DockerRestClient, ContainerServicePort, "Inyecta cliente", "Constructor")
+Rel(ContainerServicePort, ImageServicePort, "Gestiona imágenes", "Métodos list/get read-only")
+Rel(ContainerServicePort, NetworkServicePort, "Gestiona redes", "Métodos list/get read-only")
+Rel(ContainerServicePort, VolumeServicePort, "Gestiona volúmenes", "Métodos list/get read-only")
+Rel(ContainerServicePort, HealthServicePort, "Chequea salud", "health check Docker")
+
+@enduml

@@ -54,7 +54,14 @@ import { formatDate, shortId, statusKind } from '../../shared/format';
               <span class="chev">→</span>
             </div>
             <div class="row-actions">
-              @if (c.status !== 'running') {
+              @if (kind(c.status) === 'ok') {
+                <!-- Botón Detener cuando el contenedor está corriendo (status ok) -->
+                <button class="btn btn-small btn-stop" (click)="stopContainer(c.id)">
+                  <span class="icon">⏹</span>
+                  <span>Detener</span>
+                </button>
+              } @else {
+                <!-- Botón Iniciar cuando el contenedor está detenido -->
                 <button class="btn btn-small btn-start" (click)="startContainer(c.id)">
                   <span class="icon">▶</span>
                   <span>Iniciar</span>
@@ -209,6 +216,15 @@ export class ContainersListComponent implements OnInit {
       next: () => this.load(),
       error: (e: unknown) => {
         this.error.set(e instanceof ApiFailure ? e.message : 'No se pudo iniciar el contenedor.');
+      },
+    });
+  }
+
+  stopContainer(id: string): void {
+    this.api.containerStop(id).subscribe({
+      next: () => this.load(),
+      error: (e: unknown) => {
+        this.error.set(e instanceof ApiFailure ? e.message : 'No se pudo detener el contenedor.');
       },
     });
   }

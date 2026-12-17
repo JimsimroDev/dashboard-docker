@@ -24,7 +24,7 @@ public class ContainerController {
     @GetMapping
     @Operation(summary = "List containers", description = "Returns a list of all containers")
     @ApiResponses({
-        @ApiResponse(responseCode = "200", description = "List of containers")
+            @ApiResponse(responseCode = "200", description = "List of containers")
     })
     public ContainersResponseDto listContainers() {
         return containerHandler.listContainers();
@@ -33,8 +33,8 @@ public class ContainerController {
     @GetMapping("/{id}")
     @Operation(summary = "Inspect container", description = "Returns detailed information about a container")
     @ApiResponses({
-        @ApiResponse(responseCode = "200", description = "Container details"),
-        @ApiResponse(responseCode = "404", description = "Container not found")
+            @ApiResponse(responseCode = "200", description = "Container details"),
+            @ApiResponse(responseCode = "404", description = "Container not found")
     })
     public ContainerResponseDto getContainer(
             @Parameter(description = "Container ID") @PathVariable String id) {
@@ -44,8 +44,8 @@ public class ContainerController {
     @GetMapping("/{id}/logs")
     @Operation(summary = "Get container logs", description = "Returns logs for a container with optional tail limit")
     @ApiResponses({
-        @ApiResponse(responseCode = "200", description = "Log entries"),
-        @ApiResponse(responseCode = "404", description = "Container not found")
+            @ApiResponse(responseCode = "200", description = "Log entries"),
+            @ApiResponse(responseCode = "404", description = "Container not found")
     })
     public LogEntriesResponseDto getContainerLogs(
             @Parameter(description = "Container ID") @PathVariable String id,
@@ -59,12 +59,24 @@ public class ContainerController {
     @PostMapping("/{id}/start")
     @Operation(summary = "Start container", description = "Starts a stopped container")
     @ApiResponses({
-        @ApiResponse(responseCode = "200", description = "Container started successfully"),
-        @ApiResponse(responseCode = "404", description = "Container not found"),
-        @ApiResponse(responseCode = "422", description = "Container cannot be started")
+            @ApiResponse(responseCode = "200", description = "Container started successfully"),
+            @ApiResponse(responseCode = "404", description = "Container not found"),
+            @ApiResponse(responseCode = "422", description = "Container cannot be started")
     })
     public ContainerResponseDto startContainer(
             @Parameter(description = "Container ID") @PathVariable String id) {
         return containerHandler.startContainer(id);
+    }
+
+    @PostMapping("/{id}/stop")
+    @Operation(summary = "Start container", description = "Starts a stopped container")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Container started successfully"),
+            @ApiResponse(responseCode = "404", description = "Container not found"),
+            @ApiResponse(responseCode = "422", description = "Container cannot be started")
+    })
+    public ContainerResponseDto stopContainer(
+            @Parameter(description = "Container ID") @PathVariable String id) {
+        return containerHandler.stopContainer(id);
     }
 }
