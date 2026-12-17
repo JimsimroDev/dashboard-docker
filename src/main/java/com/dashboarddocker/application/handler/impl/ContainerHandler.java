@@ -75,4 +75,11 @@ public class ContainerHandler implements IContainerHandler {
         // Después de detenido, obtenemos el container actualizado
         return getContainer(id);
     }
+
+    @Override
+    public ContainerResponseDto unpauseContainer(String id) {
+        dockerRestClient.unpauseContainer(id);
+        // Después de reanudar, obtenemos el container actualizado
+        return getContainer(id);
+    }
 }

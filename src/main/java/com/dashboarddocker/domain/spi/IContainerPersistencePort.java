@@ -9,4 +9,8 @@ public interface IContainerPersistencePort {
     List<Container> listContainers();
     Container getContainer(String id);
     List<LogEntry> getContainerLogs(String id, int tail);
+    
+    void startContainer(String id);
+    void stopContainer(String id);
+    void unpauseContainer(String id);
 }

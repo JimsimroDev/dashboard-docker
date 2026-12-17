@@ -14,4 +14,6 @@ public interface IContainerHandler {
     ContainerResponseDto startContainer(String id);
 
     ContainerResponseDto stopContainer(String id);
+
+    ContainerResponseDto unpauseContainer(String id);
 }

@@ -1,10 +1,10 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { ApiService, ApiFailure } from '../../core/api.service';
+import { ApiFailure, ApiService } from '../../core/api.service';
 import { Container, LogEntry } from '../../core/models/api.models';
+import { formatDate, statusKind } from '../../shared/format';
 import { PageHeaderComponent } from '../../shared/page-header.component';
 import { StateViewComponent } from '../../shared/state-view.component';
-import { formatDate, statusKind } from '../../shared/format';
 
 @Component({
   selector: 'app-container-detail',
@@ -87,6 +87,13 @@ import { formatDate, statusKind } from '../../shared/format';
               <button class="btn btn-primary" (click)="stopContainer()">
                 <span class="icon">⏹</span>
                 <span>Detener contenedor</span>
+              </button>
+            </div>
+          } @else if (kind(c.status) === 'warn') {
+            <div class="action-bar">
+              <button class="btn btn-primary" (click)="unpauseContainer()">
+                <span class="icon">⏸️</span>
+                <span>Despausar contenedor</span>
               </button>
             </div>
           } @else {
@@ -296,6 +303,18 @@ export class ContainerDetailComponent implements OnInit {
       },
       error: (e: unknown) => {
         this.error.set(e instanceof ApiFailure ? e.message : 'No se pudo detener el contenedor.');
+      },
+    });
+  }
+
+  unpauseContainer(): void {
+    this.api.containerUnpause(this.id).subscribe({
+      next: () => {
+        this.load();
+        this.loadLogs();
+      },
+      error: (e: unknown) => {
+        this.error.set(e instanceof ApiFailure ? e.message : 'No se pudo despausar el contenedor.');
       },
     });
   }

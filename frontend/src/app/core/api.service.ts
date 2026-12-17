@@ -52,6 +52,12 @@ export class ApiService {
       .pipe(catchError((e) => this.fail(e)));
   }
 
+  containerUnpause(id: string): Observable<{ status: string }> {
+    return this.http
+      .post<{ status: string }>(`${BASE}/containers/${id}/unpause`, {})
+      .pipe(catchError((e) => this.fail(e)));
+  }
+
   images(): Observable<ImagesResponse> {
     return this.http.get<ImagesResponse>(`${BASE}/images`).pipe(catchError((e) => this.fail(e)));
   }

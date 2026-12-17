@@ -60,6 +60,12 @@ import { formatDate, shortId, statusKind } from '../../shared/format';
                   <span class="icon">⏹</span>
                   <span>Detener</span>
                 </button>
+              } @else if (kind(c.status) === 'warn') {
+                <!-- Botón Unpause cuando el contenedor está pausado (status warn) -->
+                <button class="btn btn-small btn-unpause" (click)="unpauseContainer(c.id)">
+                  <span class="icon">⏸️</span>
+                  <span>Despausar</span>
+                </button>
               } @else {
                 <!-- Botón Iniciar cuando el contenedor está detenido -->
                 <button class="btn btn-small btn-start" (click)="startContainer(c.id)">
@@ -225,6 +231,15 @@ export class ContainersListComponent implements OnInit {
       next: () => this.load(),
       error: (e: unknown) => {
         this.error.set(e instanceof ApiFailure ? e.message : 'No se pudo detener el contenedor.');
+      },
+    });
+  }
+
+  unpauseContainer(id: string): void {
+    this.api.containerUnpause(id).subscribe({
+      next: () => this.load(),
+      error: (e: unknown) => {
+        this.error.set(e instanceof ApiFailure ? e.message : 'No se pudo despausar el contenedor.');
       },
     });
   }

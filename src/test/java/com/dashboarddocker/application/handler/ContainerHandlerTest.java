@@ -16,6 +16,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import com.dashboarddocker.application.dto.response.ContainerResponseDto;
+import com.dashboarddocker.application.dto.response.ContainersResponseDto;
 import com.dashboarddocker.application.dto.response.LogEntriesResponseDto;
 import com.dashboarddocker.application.dto.response.LogEntryResponseDto;
 import com.dashboarddocker.application.mapper.IContainerResponseMapper;
@@ -84,5 +85,55 @@ class ContainerHandlerTest {
         inOrder.verify(dockerRestClient).startContainer("id");
         inOrder.verify(dockerRestClient).getContainer("id");
         inOrder.verify(containerResponseMapper).toDto(container);
+    }
+
+    @Test
+    void stopContainerDelegatesToDockerClientThenReturnsUpdatedContainer() {
+        Container container = new Container("id", "web", "nginx", "stopped", "80/tcp", "bridge", Instant.EPOCH);
+        ContainerResponseDto expected = new ContainerResponseDto(
+                "id", "web", "nginx", "stopped", "80/tcp", "bridge", Instant.EPOCH);
+        when(dockerRestClient.getContainer("id")).thenReturn(container);
+        when(containerResponseMapper.toDto(container)).thenReturn(expected);
+
+        ContainerResponseDto result = containerHandler.stopContainer("id");
+
+        assertThat(result).isEqualTo(expected);
+        InOrder inOrder = inOrder(dockerRestClient, containerResponseMapper);
+        inOrder.verify(dockerRestClient).stopContainer("id");
+        inOrder.verify(dockerRestClient).getContainer("id");
+        inOrder.verify(containerResponseMapper).toDto(container);
+    }
+
+    @Test
+    void unpauseContainerDelegatesToDockerClientThenReturnsUpdatedContainer() {
+        Container container = new Container("id", "web", "nginx", "running", "80/tcp", "bridge", Instant.EPOCH);
+        ContainerResponseDto expected = new ContainerResponseDto(
+                "id", "web", "nginx", "running", "80/tcp", "bridge", Instant.EPOCH);
+        when(dockerRestClient.getContainer("id")).thenReturn(container);
+        when(containerResponseMapper.toDto(container)).thenReturn(expected);
+
+        ContainerResponseDto result = containerHandler.unpauseContainer("id");
+
+        assertThat(result).isEqualTo(expected);
+        InOrder inOrder = inOrder(dockerRestClient, containerResponseMapper);
+        inOrder.verify(dockerRestClient).unpauseContainer("id");
+        inOrder.verify(dockerRestClient).getContainer("id");
+        inOrder.verify(containerResponseMapper).toDto(container);
+    }
+
+    @Test
+    void listContainersDelegatesToDockerClientAndMapsResponse() {
+        List<Container> containers = List.of(
+                new Container("c1", "web", "nginx", "running", "80/tcp", "bridge", Instant.EPOCH),
+                new Container("c2", "api", "node", "stopped", "", "bridge", Instant.EPOCH)
+        );
+        when(dockerRestClient.listContainers()).thenReturn(containers);
+
+        ContainersResponseDto result = containerHandler.listContainers();
+
+        assertThat(result.containers()).hasSize(2);
+        assertThat(result.containers().get(0).id()).isEqualTo("c1");
+        assertThat(result.containers().get(1).id()).isEqualTo("c2");
+        verify(dockerRestClient).listContainers();
     }
 }

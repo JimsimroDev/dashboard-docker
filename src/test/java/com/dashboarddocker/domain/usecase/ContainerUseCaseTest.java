@@ -82,4 +82,37 @@ class ContainerUseCaseTest {
         assertEquals(1, logs.size());
         assertEquals("Test log", logs.get(0).message());
     }
+
+    @Test
+    void shouldStartContainer() {
+        IContainerPersistencePort mockContainerPort = Mockito.mock(IContainerPersistencePort.class);
+        IImagePersistencePort mockImagePort = Mockito.mock(IImagePersistencePort.class);
+
+        IContainerServicePort useCase = new ContainerUseCase(mockContainerPort, mockImagePort);
+        useCase.startContainer("test-id");
+
+        verify(mockContainerPort, times(1)).startContainer("test-id");
+    }
+
+    @Test
+    void shouldStopContainer() {
+        IContainerPersistencePort mockContainerPort = Mockito.mock(IContainerPersistencePort.class);
+        IImagePersistencePort mockImagePort = Mockito.mock(IImagePersistencePort.class);
+
+        IContainerServicePort useCase = new ContainerUseCase(mockContainerPort, mockImagePort);
+        useCase.stopContainer("test-id");
+
+        verify(mockContainerPort, times(1)).stopContainer("test-id");
+    }
+
+    @Test
+    void shouldUnpauseContainer() {
+        IContainerPersistencePort mockContainerPort = Mockito.mock(IContainerPersistencePort.class);
+        IImagePersistencePort mockImagePort = Mockito.mock(IImagePersistencePort.class);
+
+        IContainerServicePort useCase = new ContainerUseCase(mockContainerPort, mockImagePort);
+        useCase.unpauseContainer("test-id");
+
+        verify(mockContainerPort, times(1)).unpauseContainer("test-id");
+    }
 }
