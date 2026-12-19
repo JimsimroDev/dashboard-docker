@@ -220,6 +220,12 @@
   .sidebar.open {
     transform: translateX(0);
   }
+  .sidebar:not(.open) ~ .content {
+    margin-left: 52px;
+  }
+  .sidebar.open ~ .content {
+    margin-left: 260px;
+  }
   .content {
     padding-top: 4.6rem;
   }

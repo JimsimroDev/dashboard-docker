@@ -15,16 +15,16 @@
 - **Core entities / bounded contexts:** Container, Image, Volume, Network, LogEntry,
   Operation (audit). Son recursos de Docker, no entidades JPA.
 - **Actors & external systems:** Administrador del sistema (único usuario en fase 1).
-  Docker Engine (`/var/run/docker.sock`), dashboard Angular (fase 5), MCP (fase 4).
+  Docker Engine (`/var/run/docker.sock`), Docker MCP Server (fase 4), dashboard Angular (fase 5).
 - **Quality attributes:** exposición solo en localhost; ninguna operación destructiva sin
   confirmación explícita; auditoría de operaciones; latencia de listados a definir en fase 1.
 - **Constraints:** proceso en el host; socket local; sin cloud; MVP read-only; un
   desarrollador; sin costos por servicios externos.
-- **External integrations:** Docker Engine API (unix socket); MCP (fase 4); dashboard Angular
-  (fase 5, otro repo).
-- **Open decisions:** ver `docs/requirements.md` → Decisiones abiertas (O1–O5): modelo de
+- **External integrations:** Docker Engine API (unix socket); Docker MCP Server (fase 4);
+  dashboard Angular (fase 5, otro repo).
+- **Open decisions:** ver `docs/requirements.md` → Decisiones abiertas (O1–O6): modelo de
   autenticación de fase 2, streaming de logs en vivo, alcance de MCP, pull vs build de
-  imágenes, persistencia de auditoría.
+  imágenes, persistencia de auditoría, framework MCP.
 
 ## 2. Stack baseline
 
