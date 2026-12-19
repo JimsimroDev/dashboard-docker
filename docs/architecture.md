@@ -47,7 +47,11 @@ com.dashboarddocker/
     ├── input/rest/
     │   └── HealthController.java            ← REST endpoint
     └── out/docker/                          ← Docker adapters
-        └── DockerHealthAdapter.java
+        ├── DockerHealthAdapter.java
+        └── mcp/                             ← MCP adapters (fase 4)
+            ├── DockerMcpServer.java
+            ├── tools/                       ← MCP tools
+            └── mapper/                      ← MCP mappers
 ```
 
 ## Dependency rule
@@ -78,3 +82,22 @@ HealthController → IHealthServicePort (HealthUseCase) → IHealthPersistencePo
 - `docker.host=${DOCKER_HOST:}` (socket/named pipe local por defecto; no habilitar el daemon TCP sin protección)
 - `springdoc.api-docs.path=/v3/api-docs`
 - `springdoc.swagger-ui.path=/swagger-ui/index.html`
+
+## MCP Configuration
+
+Para conectarse al Docker MCP Server oficial de Docker, configurar `.kiro/settings/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "docker": {
+      "command": "docker",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+**Nota:** El Docker MCP Server es una herramienta oficial de Docker (incluida en Docker Desktop 4.25+). No se crea un servidor MCP desde esta API, sino que se conecta al servidor MCP que Docker ya provee.
+
+Cuando el servidor MCP está habilitado, los agentes de IA pueden usar las herramientas que Docker expone mediante MCP para interactuar con Docker Engine API.

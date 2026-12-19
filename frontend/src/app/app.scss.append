@@ -1,0 +1,7 @@
+/* --- Sidebar Collapse --- */
+.sidebar:not(.open) { width: 52px; margin-left: 0; }
+.sidebar.open { width: 264px; }
+.sidebar:not(.open) .brand-text, .sidebar:not(.open) .nav-item span:last-child, .sidebar:not(.open) .nav-item .nav-ico + span { opacity: 0; pointer-events: none; width: 0; flex: 0 0 0; transition: opacity 0.3s, width 0.3s; }
+.sidebar:not(.open) .nav-item { padding: 0.72rem 0.4rem; }
+.sidebar:not(.open) .nav-ico { width: 34px; height: 34px; }
+.sidebar.open .brand-text, .sidebar.open .nav-item span:last-child, .sidebar.open .nav-item .nav-ico + span { opacity: 1; pointer-events: auto; width: auto; flex: 1 1 auto; transition: opacity 0.3s, width 0.3s; }

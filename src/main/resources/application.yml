@@ -1,4 +1,4 @@
-server:
+﻿server:
   address: 127.0.0.1
   port: 8080
   compression:
@@ -11,7 +11,10 @@ spring:
     name: dashboard-docker
 
 docker:
-  host: ${DOCKER_HOST:}
+  host: 
+  mcp:
+    enabled: 
+    server: 
 
 management:
   info:
